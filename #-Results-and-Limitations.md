@@ -10,7 +10,7 @@ A BlueJ `TelemetryTest` session exported on **November 9, 2026** produced a two-
 Create and export three **separate real test sessions** so the differences are evident:
 
 | Use case | BlueJ actions | Metrics/evidence to compare 
-|---|---|---|---|
+|---|---|---
 | **1. Fully correct** | Valid class, successful compile and method invocation | Compile success and execution; no intentional errors |
 | **2. Partially correct** | One compiler error, correct it, compile successfully | Both failed and successful attempts, diagnostic message/line |
 | **3. Completely incorrect** | Multiple syntax/type errors and failed compilation | Failure and available diagnostics | 
