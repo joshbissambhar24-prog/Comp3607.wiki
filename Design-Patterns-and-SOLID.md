@@ -41,7 +41,7 @@ public interface ReportExporter {
 These are design choices rather than a claim that every class is perfectly decoupled. The BlueJ integration class has several API responsibilities and is kept distinct from the independently tested domain modules.
 
 ## Contributor annotations
-- Observer implementation: **[Actual student name(s)]** — `[files]`
-- Factory Method implementation: **[Actual student name(s)]** — `[files]`
-- Strategy/export implementation: **[Actual student name(s)]** — `[files]`
-- SOLID/code review: **[Actual student name(s)]** — `[specific contributions]`
+- Observer implementation: **Josh Bissambhar** — `[files]`
+- Factory Method implementation: **Josh Bissambhar** — `[files]`
+- Strategy/export implementation: **Josh Bissambhar** — `[files]`
+- SOLID/code review: ** Stephen Seeraj & Jerell Balroop** — `[specific contributions]`
