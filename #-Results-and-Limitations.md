@@ -9,7 +9,7 @@ A BlueJ `TelemetryTest` session exported on **November 9, 2026** produced a two-
 ## Required video demonstration results
 Create and export three **separate real test sessions** so the differences are evident:
 
-| Use case | BlueJ actions | Metrics/evidence to compare | Actual result |
+| Use case | BlueJ actions | Metrics/evidence to compare 
 |---|---|---|---|
 | **1. Fully correct** | Valid class, successful compile and method invocation | Compile success and execution; no intentional errors |
 | **2. Partially correct** | One compiler error, correct it, compile successfully | Both failed and successful attempts, diagnostic message/line |
