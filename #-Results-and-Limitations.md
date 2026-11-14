@@ -11,9 +11,9 @@ Create and export three **separate real test sessions** so the differences are e
 
 | Use case | BlueJ actions | Metrics/evidence to compare | Actual result |
 |---|---|---|---|
-| **1. Fully correct** | Valid class, successful compile and method invocation | Compile success and execution; no intentional errors | **[Fill after recording]** |
-| **2. Partially correct** | One compiler error, correct it, compile successfully | Both failed and successful attempts, diagnostic message/line | **[Fill after recording]** |
-| **3. Completely incorrect** | Multiple syntax/type errors and failed compilation | Failure and available diagnostics | **[Fill after recording]** |
+| **1. Fully correct** | Valid class, successful compile and method invocation | Compile success and execution; no intentional errors |
+| **2. Partially correct** | One compiler error, correct it, compile successfully | Both failed and successful attempts, diagnostic message/line |
+| **3. Completely incorrect** | Multiple syntax/type errors and failed compilation | Failure and available diagnostics | 
 
 For each use case, add a screenshot of BlueJ, a JSON excerpt containing events and the generated PDF. Compare the actual outcomes, not expected counts. Some compilers report only the first blocking diagnostic.
 
@@ -29,7 +29,6 @@ For each use case, add a screenshot of BlueJ, a JSON excerpt containing events a
 ## Future improvements
 Investigate officially supported editor event APIs, improve method parsing, provide a user-facing ID setting and improve integration-test isolation. Changes should prioritize accuracy and stability over collecting invasive student data.
 
-## Conclusion
-The plugin demonstrates a modular way to collect supported BlueJ telemetry and transform it into JSON and PDF analytics. Its reports are useful for observing compilation and development patterns, while their estimates and missing API data must remain clearly labeled.
 
-**Results and documentation contributors:** [List real names and responsibilities].
+
+**Results and documentation contributors:** Stephen Seeraj and Jerell Balroop.
