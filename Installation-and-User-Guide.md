@@ -1,65 +1,65 @@
-# Testing and Evaluation
+# Installation and User Guide
 
-## Testing strategy
-Evaluation combines **JUnit 5 tests** for components independent of BlueJ with **manual integration testing** in BlueJ 6.0.1. Maven runs the tests and JaCoCo measures the core/export packages.
+## Requirements
+- Java JDK 21
+- Apache Maven
+- BlueJ 5.4+; this project was manually exercised with BlueJ 6.0.1 on Windows
+- PowerShell for `build.ps1`
 
-## Automated test areas
-| Test class | Area evaluated |
-|---|---|
-| `MetricsAggregatorTest` | Compilation totals, success rates and time metrics |
-| `RecorderAndBusTest` | Event publishing, recording and session lifecycle |
-| `SourceTrackerTest` | Source changes and class/edit event detection |
-| `AdditionalCoverageTest` | Additional error/exception and lifecycle cases |
-| `BlueJEventMapperTest` | Compile/diagnostic/invocation event mapping independently of GUI |
-| `JsonReportExporterTest` | JSON schema and serialized data |
-| `PdfReportExporterTest` | PDF creation |
-| `ExportServiceTest` | Export orchestration and file handling |
-
-## Commands
+## Download and build
+Clone the repository and open the project root:
 
 ```powershell
+git clone https://github.com/joshbissambhar24-prog/Comp3607.git
+cd Comp3607
+java -version
+mvn -version
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\build.ps1
-Start-Process ".\target\site\jacoco\index.html"
 ```
 
-## Verified results
-**On November 9, 2026, the earlier fixed revision** completed a Maven build with **20 JUnit tests passing, 0 failures, 0 errors**. The JaCoCo report showed **95% instruction coverage** and **80% branch coverage** across the measured `core` and `export` packages. The BlueJ adapter and demo packages are excluded from these percentages; do not label them as whole-project coverage.
+The script searches for BlueJ's `lib/bluej.jar`. If necessary, provide the path:
 
-The later revision adds `BlueJEventMapperTest`. **Replace this paragraph with the newest passing test count and JaCoCo screenshot after rebuilding that exact revision.** Do not claim the new tests passed until verified on the current commit.
+```powershell
+.\build.ps1 -BlueJJar "C:\path	o\bluej\lib\bluej.jar"
+```
 
-## Manual BlueJ verification scenarios
-| Scenario | Steps | Expected evidence |
-|---|---|---|
-| Valid program | Create class, compile, instantiate, call method | Compilation success + execution events in JSON/PDF |
-| Partially correct program | Introduce one error, compile, fix, compile | Error message/line and a failed then successful compile |
-| Completely incorrect program | Enter multiple invalid declarations/statements, compile | Failed compilation; available diagnostics classified in JSON |
-| Runtime exception | Invoke method that throws | `RUNTIME_EXCEPTION`, if BlueJ reports exception status |
-| Class deletion | Create then delete a class | `CLASS_DELETED` when observed |
-| Console summary | Manually paste terminal text via Tools | `CONSOLE_OUTPUT_SUMMARY` |
+Successful builds produce `target/bluej-telemetry-1.0.0.jar`, `target/surefire-reports/`, and `target/site/jacoco/index.html`.
 
-**Testing evidence to embed:** [Maven success screenshot], [JaCoCo screenshot], [BlueJ Tools menu screenshot], [three JSON/PDF pairs or excerpts], and [runtime/class deletion tests if completed]. Label each image with its date and actual observed result. The three demos must be recorded and reported as real tests, not presumed passes.
+## Install in a BlueJ project
+1. In BlueJ, create or open a Java project.
+2. In that project directory create `extensions2`.
+3. Copy `target/bluej-telemetry-1.0.0.jar` into `extensions2`.
+4. Close and reopen the BlueJ project.
+5. Look for **Tools → Telemetry Analytics**.
 
-## Quality risks
-Source polling estimates changes rather than keys, API coverage for project creation/deletion is limited, and console input requires an explicit paste. These restrictions should be considered when interpreting metrics.
+```text
+TelemetryTest/
+  package.bluej
+  extensions2/
+    bluej-telemetry-1.0.0.jar
+```
 
-**Testing contributor attribution:** [Student names, specific test files and testing contributions].
+## Collect and export telemetry
+1. Create or edit a Java class.
+2. Compile successfully; deliberately introduce an error if testing diagnostics.
+3. Correct the error and compile again.
+4. Construct an object and invoke supported methods.
+5. Optionally use **Tools → Telemetry Analytics → Import console output (paste summary)** after copying BlueJ terminal text.
+6. Select **Tools → Telemetry Analytics → Export JSON + PDF now**.
+7. Open `telemetry-reports/` in the BlueJ project directory to view the files.
 
-## Evidence matrix — rubric's Excellent target
-| Criterion | Evidence to publish | Current verification |
-|---|---|---|
-| Code runs | Current `mvn clean verify` terminal output | **Requires run for latest revision** |
-| Robust test suite | JUnit class-by-class results, failure/edge-case tests | Previous fixed version: 20/20 passed; new mapper tests added later |
-| 75%+ coverage | JaCoCo screenshot with packages included/excluded | Previous fixed version: 95% instruction, 80% branch for core/export |
-| Three distinct cases | Three exports with named scenario + actual metrics | **Not yet furnished as three distinct complete cases** |
-| Demo link | YouTube URL that plays without permission error | **Add after upload** |
+## Student ID
+The default value `STUDENT_ID_PLACEHOLDER` is intentional. It demonstrates the schema field without hardcoding a team member's personal identifier. A custom value may be supplied through the `bluej.telemetry.studentId` Java system property of the BlueJ runtime. Do not publish genuine student data without permission.
 
-### Three-scenario results table — complete after actual runs
-| Case | Correctness | Activity level | Compile attempts (success/fail) | Execution count | Error breakdown | Export filenames |
-|---|---|---|---|---|---|---|
-| A | Fully correct | High | **[Actual]** | **[Actual]** | **[Actual]** | **[Actual]** |
-| B | Partially correct | Medium | **[Actual]** | **[Actual]** | **[Actual]** | **[Actual]** |
-| C | Completely incorrect | Low | **[Actual]** | **[Actual]** | **[Actual]** | **[Actual]** |
+## Troubleshooting
+- **No menu:** Check that the JAR is in the active project's `extensions2` directory and reopen the project.
+- **BlueJ JAR not found:** Run `build.ps1` with `-BlueJJar` and the actual installation path.
+- **PowerShell script blocked:** Use process-scoped execution policy as shown above.
+- **No export files:** Ensure a telemetry session is active and check the process output for export errors.
+- **Unexpected activity totals:** Editing/idle statistics are sampling-based estimates, not exact measurements.
 
+## Rubric execution-evidence checklist
+Add labelled screenshots **from your own machine** showing: (1) `java -version` and `mvn -version`; (2) `BUILD SUCCESS`; (3) plugin menu at **Tools → Telemetry Analytics**; (4) successful and failed BlueJ compilations; (5) `telemetry-reports` output folder with distinct filenames for sessions; (6) PDF and JSON opened. Captions should say what is actually visible; do not substitute the sample PDF for a new integration session.
 
-
-**Demo video:** 
+The build script creates the local `lib/bluej.jar` dependency from your installed or extracted BlueJ distribution. This file is not distributed in the source ZIP and must not be committed to GitHub.
