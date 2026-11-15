@@ -26,4 +26,10 @@ A student's BlueJ workflow contains useful information about how Java programs a
 ## Scope boundaries
 The extension monitors one active BlueJ project per session. It captures supported IDE events, not unrelated mouse movements or applications outside BlueJ. It does not claim to log individual keystrokes or capture terminal output automatically. Direct project creation/deletion classification is not reliably available through the public events; opening/closing is tracked. Compiler error codes are recorded only when exposed or extractable from diagnostic messages.
 
+## Revision from Activity 1
+The Activity 1 scope emphasized project open/close events, compilation intervals, error details and JSON/PDF export. During Activity 2 it expanded to include class/method progression, sampled editing/idle estimates, invocation outcomes, manual console summaries and automated coverage checks. These are documented with explicit API limitations rather than claimed as perfect measurements.
 
+## Rubric traceability
+Page 2 of the rubric grades project/class lifecycle, editor cadence/idle/edit frequency, compilation diagnostics, execution/exception/console summaries, timestamped JSON and comprehensive PDF reporting. The implementation records supported BlueJ callbacks, **estimates** typing and idle activity using sampled source content, and requires manual terminal-paste summaries. Treat these as explicit limits rather than claiming full automatic keystroke or console interception.
+
+**Report location and naming:** JSON/PDF files are saved to the BlueJ project-local `telemetry-reports` directory with a timestamp and abbreviated session ID. Repeated sessions produce separate filenames rather than overwriting a fixed report name.
