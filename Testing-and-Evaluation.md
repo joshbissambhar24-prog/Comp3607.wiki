@@ -1,3 +1,5 @@
+# Testing and Evaluation
+
 ## Testing strategy
 Evaluation combines **JUnit 5 tests** for components independent of BlueJ with **manual integration testing** in BlueJ 6.0.1. Maven runs the tests and JaCoCo measures the core/export packages.
 
@@ -17,7 +19,7 @@ Evaluation combines **JUnit 5 tests** for components independent of BlueJ with *
 
 ```powershell
 .\build.ps1
-Start-Process ".	arget\site\jacoco\index.html"
+Start-Process ".\target\site\jacoco\index.html"
 ```
 
 ## Verified results
@@ -41,3 +43,22 @@ The later revision adds `BlueJEventMapperTest`. **Replace this paragraph with th
 Source polling estimates changes rather than keys, API coverage for project creation/deletion is limited, and console input requires an explicit paste. These restrictions should be considered when interpreting metrics.
 
 **Testing contributor attribution:** [Student names, specific test files and testing contributions].
+
+## Evidence matrix — rubric's Excellent target
+| Criterion | Evidence to publish | Current verification |
+|---|---|---|
+| Code runs | Current `mvn clean verify` terminal output | **Requires run for latest revision** |
+| Robust test suite | JUnit class-by-class results, failure/edge-case tests | Previous fixed version: 20/20 passed; new mapper tests added later |
+| 75%+ coverage | JaCoCo screenshot with packages included/excluded | Previous fixed version: 95% instruction, 80% branch for core/export |
+| Three distinct cases | Three exports with named scenario + actual metrics | **Not yet furnished as three distinct complete cases** |
+| Demo link | YouTube URL that plays without permission error | **Add after upload** |
+
+### Three-scenario results table — complete after actual runs
+| Case | Correctness | Activity level | Compile attempts (success/fail) | Execution count | Error breakdown | Export filenames |
+|---|---|---|---|---|---|---|
+| A | Fully correct | High | **[Actual]** | **[Actual]** | **[Actual]** | **[Actual]** |
+| B | Partially correct | Medium | **[Actual]** | **[Actual]** | **[Actual]** | **[Actual]** |
+| C | Completely incorrect | Low | **[Actual]** | **[Actual]** | **[Actual]** | **[Actual]** |
+
+
+**Demo video:** [8–10 minute YouTube video — paste actual link here]
