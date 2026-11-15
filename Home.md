@@ -10,9 +10,9 @@ BlueJ Telemetry Analytics is a Java extension for the BlueJ IDE. It observes sup
 ## Project team and contribution attribution
 | Team member | Code/documentation produced | Demo responsibility |
 |---|---|---|
-| **[Full name — member 1]** | **[Specific files/features actually produced]** | **[Section]** |
-| **[Full name — member 2]** | **[Specific files/features actually produced]** | **[Section]** |
-| **[Full name — member 3]** | **[Specific files/features actually produced]** | **[Section]** |
+| **[Josh Bissambhar — member 1]** | **[Code]** | **[Section]** |
+| **[Stephen Seeraj — member 2]** | **[Specific files/features actually produced]** | **[Section]** |
+| **[Jerell Balroop — member 3]** | **[Specific files/features actually produced]** | **[Section]** |
 
 **Attribution requirement:** Complete this with the actual code contributors; students who produced code must speak in the demonstration video. Do not attribute work to a student who did not produce it. Follow course rules for disclosure of any AI-assisted work.
 
