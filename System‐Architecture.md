@@ -43,4 +43,74 @@ Editor contents are sampled about every three seconds; a pending flag prevents o
 ## Data flow example
 A failed compilation yields `COMPILE_STARTED`, a `COMPILATION_ERROR` containing available message/line data and `COMPILE_FAILED`. The metrics layer counts one failed attempt and aggregates the diagnostic category; both outputs use the same stored session events.
 
-**Architecture ownership:** [Add actual names and the files each person implemented or documented.]
+**Architecture ownership:** [Stephen Seeraj.]
+
+## UML class diagram — overall system
+The diagram is based on the implementation's class names and constructor dependencies. It is a **design-level UML view** of key classes, not an exhaustive reproduction of all 23+ classes or every private field. An arrow marked `..>` denotes a dependency, `<|..` indicates interface realization, and `*--` indicates ownership/composition.
+
+```mermaid
+classDiagram
+    class BlueJTelemetryExtension {
+        +startup(BlueJ)
+        +terminate()
+    }
+    class TelemetryBus {
+        +subscribe(Consumer)
+        +unsubscribe(Consumer)
+        +publish(TelemetryEvent)
+    }
+    class SessionRecorder {
+        +start(project, student)
+        +accept(TelemetryEvent)
+        +snapshot() SessionSnapshot
+        +end() SessionSnapshot
+    }
+    class SourceTracker {
+        +sample(Map)
+        +remove(name)
+        +rename(oldName,newName)
+    }
+    class BlueJEventMapper {
+        +compilation(type,source,at) TelemetryEvent
+        +diagnostic(type,source,at,message,line) TelemetryEvent
+        +invocation(cls,method,status,at) List
+    }
+    class MetricsAggregator {
+        +calculate(SessionSnapshot) SessionMetrics
+    }
+    class ExportService {
+        +export(snapshot,directory) CompletableFuture
+    }
+    class ReportExporter {
+        <<interface>>
+        +fileExtension() String
+        +export(snapshot,destination) void
+    }
+    class JsonReportExporter
+    class PdfReportExporter
+    class SessionSnapshot {
+        <<record>>
+    }
+    class TelemetryEvent {
+        <<record>>
+    }
+    BlueJTelemetryExtension *-- TelemetryBus
+    BlueJTelemetryExtension *-- SessionRecorder
+    BlueJTelemetryExtension *-- SourceTracker
+    BlueJTelemetryExtension *-- BlueJEventMapper
+    BlueJTelemetryExtension *-- ExportService
+    TelemetryBus ..> TelemetryEvent
+    SourceTracker ..> TelemetryBus
+    SessionRecorder ..> TelemetryEvent
+    SessionRecorder ..> SessionSnapshot
+    MetricsAggregator ..> SessionSnapshot
+    ExportService o-- ReportExporter
+    ReportExporter <|.. JsonReportExporter
+    ReportExporter <|.. PdfReportExporter
+    JsonReportExporter ..> MetricsAggregator
+    PdfReportExporter ..> MetricsAggregator
+```
+
+**Implementation links:** [BlueJ adapter](https://github.com/joshbissambhar24-prog/Comp3607/blob/main/src/main/java/edu/uwi/bluejtelemetry/bluej/BlueJTelemetryExtension.java), [SourceTracker](https://github.com/joshbissambhar24-prog/Comp3607/blob/main/src/main/java/edu/uwi/bluejtelemetry/core/SourceTracker.java), [TelemetryBus](https://github.com/joshbissambhar24-prog/Comp3607/blob/main/src/main/java/edu/uwi/bluejtelemetry/core/TelemetryBus.java), [ExportService](https://github.com/joshbissambhar24-prog/Comp3607/blob/main/src/main/java/edu/uwi/bluejtelemetry/export/ExportService.java).
+
+
