@@ -1,116 +1,43 @@
-# System Architecture
+# Results and Limitations
 
-## Architectural overview
-The system separates BlueJ-specific callbacks from domain processing and report creation.
+## Outputs
+**JSON:** Schema version, session identifier, student ID placeholder, project name, start/end timestamps, duration, aggregate metrics and per-event timestamps with attributes. Important fields include `total_compilations`, `successful_compilations`, `failed_compilations`, `compile_intervals_seconds`, `execution_count` and `error_frequency_by_category`.
 
-```mermaid
-flowchart TD
-    A[BlueJ IDE and Extensions API] --> B[BlueJTelemetryExtension]
-    B --> C[BlueJEventMapper and SourceTracker]
-    C --> D[TelemetryBus]
-    D --> E[SessionRecorder]
-    E --> F[SessionSnapshot]
-    F --> G[MetricsAggregator]
-    F --> H[ExportService]
-    G --> I[JSON and PDF Exporters]
-    H --> I
-    I --> J[Local telemetry-reports folder]
-```
+**PDF:** Two-page summary containing compilation totals and rates, active/idle estimates, compile outcome comparison, compilation timeline, error frequencies and class/method progression.
 
-## Main modules
-| Package/component | Responsibility |
-|---|---|
-| `bluej.BlueJTelemetryExtension` | Registers package, class, compilation and invocation listeners; provides Tools menu; starts and closes sessions |
-| `core.BlueJEventMapper` | Converts raw callback values into testable domain events and diagnostics |
-| `core.SourceTracker` | Compares source snapshots to detect class changes, edit batches and method definitions |
-| `core.TelemetryBus` | Delivers events to subscribed consumers |
-| `core.SessionRecorder` | Maintains active session metadata and event history |
-| `core.MetricsAggregator` | Calculates compile metrics, rates, edit estimates and active/idle time |
-| `export.ExportService` | Coordinates output files using an executor and temporary files |
-| `export.JsonReportExporter` | Serializes the schema and event list into JSON |
-| `export.PdfReportExporter` | Builds a two-page summary report |
+## Previously observed integration result
+A BlueJ `TelemetryTest` session exported on **November 9, 2026** produced a two-page PDF reporting **3 compilation attempts**, **2 successful compilations**, **1 failed compilation**, **2 executions**, **1 classified compiler error**, **27 seconds estimated active** and **13 seconds estimated idle**. It listed method definitions for `Student` and `sayHello`. This is an observed example, **not** evidence that all three required Activity 3 scenarios were executed.
 
-## Event and session lifecycle
-1. A BlueJ project opens, and the extension creates a session with a unique identifier and start time.
-2. BlueJ callbacks and scheduled source samples are mapped into timestamped `TelemetryEvent` objects.
-3. `TelemetryBus` publishes events, and `SessionRecorder` stores them.
-4. A manual export creates a `SessionSnapshot` without terminating the session; project closure ends the session and attempts an export.
-5. `ExportService` saves a JSON and PDF file in `<BlueJ project>/telemetry-reports/`.
+## Required video demonstration results
+Create and export three **separate real test sessions** so the differences are evident:
 
-## Concurrency and performance
-Editor contents are sampled about every three seconds; a pending flag prevents overlapping scheduling tasks. The extension uses the JavaFX thread when reading editor content and performs file export asynchronously using an executor. Source files larger than the configured bound are not read wholesale. These choices reduce UI impact, although responsiveness must still be checked on the target machine.
+| Use case | BlueJ actions | Metrics/evidence to compare | Actual result |
+|---|---|---|---|
+| **1. Fully correct** | Valid class, successful compile and method invocation | Compile success and execution; no intentional errors | **[Fill after recording]** |
+| **2. Partially correct** | One compiler error, correct it, compile successfully | Both failed and successful attempts, diagnostic message/line | **[Fill after recording]** |
+| **3. Completely incorrect** | Multiple syntax/type errors and failed compilation | Failure and available diagnostics | **[Fill after recording]** |
 
-## Data flow example
-A failed compilation yields `COMPILE_STARTED`, a `COMPILATION_ERROR` containing available message/line data and `COMPILE_FAILED`. The metrics layer counts one failed attempt and aggregates the diagnostic category; both outputs use the same stored session events.
+For each use case, add a screenshot of BlueJ, a JSON excerpt containing events and the generated PDF. Compare the actual outcomes, not expected counts. Some compilers report only the first blocking diagnostic.
 
-**Architecture ownership:** [Add actual names and the files each person implemented or documented.]
+## Known limitations
+1. **Editing cadence:** Source sampled approximately every three seconds; not literal keystroke timestamps. Changed-character counts are approximate.
+2. **Active/idle time:** Estimated from a fixed activity window, not exact focus or keyboard activity.
+3. **Console capture:** No automatic interception; the user must paste BlueJ terminal text.
+4. **Project lifecycle:** Opening/closing are tracked; creation/deletion classification may not be available through standard callbacks.
+5. **Error codes:** BlueJ supplies message and line information, but a standardized code may be absent; JSON uses `null` when unavailable.
+6. **Method detection:** Basic source analysis may miss advanced Java syntax.
+7. **Execution exceptions:** Status can be tracked where exposed; detailed stack traces may not be available.
 
-## UML class diagram — overall system
-The diagram is based on the implementation's class names and constructor dependencies. It is a **design-level UML view** of key classes, not an exhaustive reproduction of all 23+ classes or every private field. An arrow marked `..>` denotes a dependency, `<|..` indicates interface realization, and `*--` indicates ownership/composition.
+## Future improvements
+Investigate officially supported editor event APIs, improve method parsing, provide a user-facing ID setting and improve integration-test isolation. Changes should prioritize accuracy and stability over collecting invasive student data.
 
-```mermaid
-classDiagram
-    class BlueJTelemetryExtension {
-        +startup(BlueJ)
-        +terminate()
-    }
-    class TelemetryBus {
-        +subscribe(Consumer)
-        +unsubscribe(Consumer)
-        +publish(TelemetryEvent)
-    }
-    class SessionRecorder {
-        +start(project, student)
-        +accept(TelemetryEvent)
-        +snapshot() SessionSnapshot
-        +end() SessionSnapshot
-    }
-    class SourceTracker {
-        +sample(Map)
-        +remove(name)
-        +rename(oldName,newName)
-    }
-    class BlueJEventMapper {
-        +compilation(type,source,at) TelemetryEvent
-        +diagnostic(type,source,at,message,line) TelemetryEvent
-        +invocation(cls,method,status,at) List
-    }
-    class MetricsAggregator {
-        +calculate(SessionSnapshot) SessionMetrics
-    }
-    class ExportService {
-        +export(snapshot,directory) CompletableFuture
-    }
-    class ReportExporter {
-        <<interface>>
-        +fileExtension() String
-        +export(snapshot,destination) void
-    }
-    class JsonReportExporter
-    class PdfReportExporter
-    class SessionSnapshot {
-        <<record>>
-    }
-    class TelemetryEvent {
-        <<record>>
-    }
-    BlueJTelemetryExtension *-- TelemetryBus
-    BlueJTelemetryExtension *-- SessionRecorder
-    BlueJTelemetryExtension *-- SourceTracker
-    BlueJTelemetryExtension *-- BlueJEventMapper
-    BlueJTelemetryExtension *-- ExportService
-    TelemetryBus ..> TelemetryEvent
-    SourceTracker ..> TelemetryBus
-    SessionRecorder ..> TelemetryEvent
-    SessionRecorder ..> SessionSnapshot
-    MetricsAggregator ..> SessionSnapshot
-    ExportService o-- ReportExporter
-    ReportExporter <|.. JsonReportExporter
-    ReportExporter <|.. PdfReportExporter
-    JsonReportExporter ..> MetricsAggregator
-    PdfReportExporter ..> MetricsAggregator
-```
 
-**Implementation links:** [BlueJ adapter](https://github.com/joshbissambhar24-prog/Comp3607/blob/main/src/main/java/edu/uwi/bluejtelemetry/bluej/BlueJTelemetryExtension.java), [SourceTracker](https://github.com/joshbissambhar24-prog/Comp3607/blob/main/src/main/java/edu/uwi/bluejtelemetry/core/SourceTracker.java), [TelemetryBus](https://github.com/joshbissambhar24-prog/Comp3607/blob/main/src/main/java/edu/uwi/bluejtelemetry/core/TelemetryBus.java), [ExportService](https://github.com/joshbissambhar24-prog/Comp3607/blob/main/src/main/java/edu/uwi/bluejtelemetry/export/ExportService.java).
+**Results and documentation contributors:** [Stephen Seeraj & Jerell Balroop].
 
-**Presentation check:** If GitHub Wiki does not render a Mermaid diagram in your browser, render it as a readable PNG or SVG and embed the image in this page, keeping the source diagram code for traceability. Check labels and visibility at full browser width.
+
+## Screenshots and video link to insert
+- **[Screenshot A]** Fully correct/high activity — class, compile, execution, exported reports.
+- **[Screenshot B]** Partially correct/medium activity — error, correction, before/after report metrics.
+- **[Screenshot C]** Completely incorrect/low activity — failed compile and diagnostics.
+- **[Screenshot D]** JaCoCo and successful Maven tests for the **same code revision used in the video**.
+- **YouTube demo:** **[Paste uploaded, accessible link]**.
