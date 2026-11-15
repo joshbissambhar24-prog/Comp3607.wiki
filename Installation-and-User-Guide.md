@@ -59,7 +59,4 @@ The default value `STUDENT_ID_PLACEHOLDER` is intentional. It demonstrates the s
 - **No export files:** Ensure a telemetry session is active and check the process output for export errors.
 - **Unexpected activity totals:** Editing/idle statistics are sampling-based estimates, not exact measurements.
 
-## Rubric execution-evidence checklist
-Add labelled screenshots **from your own machine** showing: (1) `java -version` and `mvn -version`; (2) `BUILD SUCCESS`; (3) plugin menu at **Tools → Telemetry Analytics**; (4) successful and failed BlueJ compilations; (5) `telemetry-reports` output folder with distinct filenames for sessions; (6) PDF and JSON opened. Captions should say what is actually visible; do not substitute the sample PDF for a new integration session.
 
-The build script creates the local `lib/bluej.jar` dependency from your installed or extracted BlueJ distribution. This file is not distributed in the source ZIP and must not be committed to GitHub.
