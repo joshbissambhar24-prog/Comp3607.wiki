@@ -14,7 +14,6 @@ BlueJ Telemetry Analytics is a Java extension for the BlueJ IDE. It observes sup
 | **[Full name — member 2]** | **[Specific files/features actually produced]** | **[Section]** |
 | **[Full name — member 3]** | **[Specific files/features actually produced]** | **[Section]** |
 
-**Attribution requirement:** Complete this with the actual code contributors; students who produced code must speak in the demonstration video. Do not attribute work to a student who did not produce it. Follow course rules for disclosure of any AI-assisted work.
 
 ## Main capabilities
 - Track project opening and closure; detect supported class changes.
@@ -39,6 +38,4 @@ Java 21, BlueJ Extensions API (BlueJ 6.0.1 integration tested), Maven, JUnit 5, 
 ## Rubric alignment and team roles (Activity 3)
 The Wiki documents project purpose and boundaries, Java API, architecture and UML class diagrams, the three design patterns and SOLID design decisions, installation, running, test suite, observed results, and limitations. Use the navigation links above to access the evidence.
 
-**Before assessment:** Replace every contributor placeholder with the **actual three students' full names**, role, files produced and concrete contributions. Annotate source/API documentation with actual authors as required by the assignment; do not claim authorship of code a student did not write. Add the final public or unlisted YouTube demo link here after uploading it: **[8–10 minute demo — link pending]**.
 
-**Activity 3 submission note:** The newly issued rubric (page 4) says Wiki documentation is submitted through GitHub and states "no PDFs to submit," whereas an earlier myElearning activity instruction requests a Wiki PDF. The team should retain a PDF backup and follow the live submission page or obtain clarification from the lecturer.
