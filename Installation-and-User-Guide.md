@@ -60,6 +60,6 @@ Source polling estimates changes rather than keys, API coverage for project crea
 | B | Partially correct | Medium | **[Actual]** | **[Actual]** | **[Actual]** | **[Actual]** |
 | C | Completely incorrect | Low | **[Actual]** | **[Actual]** | **[Actual]** | **[Actual]** |
 
-Ensure the scenarios demonstrate **both** the earlier handout's correct/partially-correct/incorrect interactions and the rubric's high/medium/low activity characteristics. High activity should have many supported interactions; low activity should have few—even if its code is invalid.
 
-**Demo video:** [8–10 minute YouTube video — paste actual link here]. Contributors who produced code must speak in the demo, per the Activity 3 submission instructions.
+
+**Demo video:** 
