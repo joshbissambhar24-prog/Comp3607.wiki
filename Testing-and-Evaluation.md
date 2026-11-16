@@ -54,4 +54,4 @@ Source polling estimates changes rather than keys, API coverage for project crea
 | Demo link | YouTube URL that plays without permission error | **Add after upload** |
 
 
-**Demo video:** [8–10 minute YouTube video — paste actual link here]
+**Demo video:** https://youtu.be/-xKVemFoLoI
