@@ -8,11 +8,11 @@
 BlueJ Telemetry Analytics is a Java extension for the BlueJ IDE. It observes supported programming activities in an Object-Oriented Programming 1 environment, records structured telemetry events, calculates session statistics and exports a timestamped JSON file and a two-page PDF report. Its purpose is to help describe the progression of a coding session, including code editing, compilation outcomes and supported method invocations.
 
 ## Project team and contribution attribution
-| Team member | Code/documentation produced | Demo responsibility |
-|---|---|---|
-| **[Josh Bissambhar — member 1]** | **[Telemetry Plugin] ** | **[Section]** |
-| **[Stephen Seeraj —  member 2]** | **[Review and editing] ** | **[Section]** |
-| **[Jerell Balroop —  member 3]** | **[Review and GitHub wiki] ** | **[Section]** |
+| Team member | Code/documentation produced |
+|---|---|
+| **[Josh Bissambhar — member 1]** | **[Telemetry Plugin] ** |
+| **[Stephen Seeraj —  member 2]** | **[Review and editing] ** |
+| **[Jerell Balroop —  member 3]** | **[Review and GitHub wiki] ** |
 
 
 ## Main capabilities
