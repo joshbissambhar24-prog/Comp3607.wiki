@@ -35,9 +35,3 @@ Investigate officially supported editor event APIs, improve method parsing, prov
 **Results and documentation contributors:** [Stephen Seeraj & Jerell Balroop].
 
 
-## Screenshots and video link to insert
-- **[Screenshot A]** Fully correct/high activity — class, compile, execution, exported reports.
-- **[Screenshot B]** Partially correct/medium activity — error, correction, before/after report metrics.
-- **[Screenshot C]** Completely incorrect/low activity — failed compile and diagnostics.
-- **[Screenshot D]** JaCoCo and successful Maven tests for the **same code revision used in the video**.
-- **YouTube demo:** **[Paste uploaded, accessible link]**.
