@@ -10,9 +10,9 @@ BlueJ Telemetry Analytics is a Java extension for the BlueJ IDE. It observes sup
 ## Project team and contribution attribution
 | Team member | Code/documentation produced | Demo responsibility |
 |---|---|---|
-| **[Full name — member 1]** | **[Specific files/features actually produced]** | **[Section]** |
-| **[Full name — member 2]** | **[Specific files/features actually produced]** | **[Section]** |
-| **[Full name — member 3]** | **[Specific files/features actually produced]** | **[Section]** |
+| **[Josh Bissambhar — member 1]** | **[Telemetry Plugin] ** | **[Section]** |
+| **[Stephen Seeraj —  member 2]** | **[Review and editing] ** | **[Section]** |
+| **[Jerell Balroop —  member 3]** | **[Review and GitHub wiki] ** | **[Section]** |
 
 
 ## Main capabilities
