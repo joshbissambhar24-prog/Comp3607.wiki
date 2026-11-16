@@ -96,7 +96,5 @@ mvn javadoc:javadoc
 Start-Process ".\target\site\apidocs\index.html"
 ```
 
-If generation fails because of BlueJ/JavaFX classpath or source-level warnings, fix the build configuration and comments before publishing the API docs. **Do not state that generated JavaDoc exists unless the HTML files are produced and inspected.** Publish the API files or screenshots and add a working link here: **[Generated JavaDoc — add link after publishing]**.
 
-### Field-level JavaDoc checklist
-Document important state fields such as `SessionRecorder.clock`, `SessionRecorder.events`, `TelemetryBus.listeners`, `SourceTracker.previous`, `ExportService.exporters`, and `BlueJTelemetryExtension.projectDirectory`. Explain purpose, lifecycle, and concurrency where relevant. Avoid redundant comments on trivial fields.
+
