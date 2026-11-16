@@ -44,14 +44,4 @@ Source polling estimates changes rather than keys, API coverage for project crea
 
 **Testing contributor attribution:** [Student names, specific test files and testing contributions].
 
-## Evidence matrix — rubric's Excellent target
-| Criterion | Evidence to publish | Current verification |
-|---|---|---|
-| Code runs | Current `mvn clean verify` terminal output | **Requires run for latest revision** |
-| Robust test suite | JUnit class-by-class results, failure/edge-case tests | Previous fixed version: 20/20 passed; new mapper tests added later |
-| 75%+ coverage | JaCoCo screenshot with packages included/excluded | Previous fixed version: 95% instruction, 80% branch for core/export |
-| Three distinct cases | Three exports with named scenario + actual metrics | **Not yet furnished as three distinct complete cases** |
-| Demo link | YouTube URL that plays without permission error | **Add after upload** |
-
-
 **Demo video:** https://youtu.be/-xKVemFoLoI
