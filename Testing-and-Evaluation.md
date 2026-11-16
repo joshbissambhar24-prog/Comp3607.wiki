@@ -53,12 +53,5 @@ Source polling estimates changes rather than keys, API coverage for project crea
 | Three distinct cases | Three exports with named scenario + actual metrics | **Not yet furnished as three distinct complete cases** |
 | Demo link | YouTube URL that plays without permission error | **Add after upload** |
 
-### Three-scenario results table — complete after actual runs
-| Case | Correctness | Activity level | Compile attempts (success/fail) | Execution count | Error breakdown | Export filenames |
-|---|---|---|---|---|---|---|
-| A | Fully correct | High | **[Actual]** | **[Actual]** | **[Actual]** | **[Actual]** |
-| B | Partially correct | Medium | **[Actual]** | **[Actual]** | **[Actual]** | **[Actual]** |
-| C | Completely incorrect | Low | **[Actual]** | **[Actual]** | **[Actual]** | **[Actual]** |
-
 
 **Demo video:** [8–10 minute YouTube video — paste actual link here]
