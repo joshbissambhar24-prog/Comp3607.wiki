@@ -46,13 +46,13 @@ Complete the following table with real names and accurate contributions. Do **no
 
 | Source file or group | Student(s) who produced code | Specific work performed |
 |---|---|---|
-| `bluej/BlueJTelemetryExtension.java` | **[Name(s)]** | **[Listener/menu/session integration work]** |
-| `core/SourceTracker.java`, `MethodScanner.java` | **[Name(s)]** | **[Editing/class analysis work]** |
-| `core/TelemetryBus.java`, `EventCreator.java`, `SessionRecorder.java` | **[Name(s)]** | **[Event model/recording work]** |
-| `core/BlueJEventMapper.java`, `InvocationOutcome.java` | **[Name(s)]** | **[Mapping/exception handling work]** |
-| `core/MetricsAggregator.java` | **[Name(s)]** | **[Metric calculations]** |
-| `export/*.java` | **[Name(s)]** | **[JSON/PDF/export work]** |
-| `src/test/java/**` | **[Name(s)]** | **[JUnit tests/QA work]** |
+| `bluej/BlueJTelemetryExtension.java` | Josh Bissambhar | **[Listener/menu/session integration work]** |
+| `core/SourceTracker.java`, `MethodScanner.java` | Josh Bissambhar | **[Editing/class analysis work]** |
+| `core/TelemetryBus.java`, `EventCreator.java`, `SessionRecorder.java` | Josh Bissambhar | **[Event model/recording work]** |
+| `core/BlueJEventMapper.java`, `InvocationOutcome.java` | Josh Bissambhar | **[Mapping/exception handling work]** |
+| `core/MetricsAggregator.java` | Josh Bissambhar | **[Metric calculations]** |
+| `export/*.java` | Josh Bissambhar | **[JSON/PDF/export work]** |
+| `src/test/java/**` | Josh Bissambhar | **[JUnit tests/QA work]** |
 
 If a component was collaboratively produced, list all relevant people and explain each contribution. If a person only tested or documented a component, describe that accurately instead of crediting them with authorship of its code.
 
