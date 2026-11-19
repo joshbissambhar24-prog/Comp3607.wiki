@@ -11,11 +11,11 @@ A BlueJ `TelemetryTest` session exported on **November 9, 2026** produced a two-
 ## Required video demonstration results
 Create and export three **separate real test sessions** so the differences are evident:
 
-| Use case | BlueJ actions | Metrics/evidence to compare | Actual result |
-|---|---|---|---|
-| **1. Fully correct** | Valid class, successful compile and method invocation | Compile success and execution; no intentional errors | **[Fill after recording]** |
-| **2. Partially correct** | One compiler error, correct it, compile successfully | Both failed and successful attempts, diagnostic message/line | **[Fill after recording]** |
-| **3. Completely incorrect** | Multiple syntax/type errors and failed compilation | Failure and available diagnostics | **[Fill after recording]** |
+| Use case | BlueJ actions | Metrics/evidence to compare |
+|---|---|---|
+| **1. Fully correct** | Valid class, successful compile and method invocation | Compile success and execution; no intentional errors | 
+| **2. Partially correct** | One compiler error, correct it, compile successfully | Both failed and successful attempts, diagnostic message/line | 
+| **3. Completely incorrect** | Multiple syntax/type errors and failed compilation | Failure and available diagnostics | 
 
 For each use case, add a screenshot of BlueJ, a JSON excerpt containing events and the generated PDF. Compare the actual outcomes, not expected counts. Some compilers report only the first blocking diagnostic.
 
