@@ -35,7 +35,5 @@ BlueJ Telemetry Analytics is a Java extension for the BlueJ IDE. It observes sup
 ## Technologies
 Java 21, BlueJ Extensions API (BlueJ 6.0.1 integration tested), Maven, JUnit 5, JaCoCo, Git and GitHub. See the [BlueJ Extensions API guide](https://www.bluej.org/extensions/writingextensions2.html).
 
-## Rubric alignment and team roles (Activity 3)
-The Wiki documents project purpose and boundaries, Java API, architecture and UML class diagrams, the three design patterns and SOLID design decisions, installation, running, test suite, observed results, and limitations. Use the navigation links above to access the evidence.
 
 
